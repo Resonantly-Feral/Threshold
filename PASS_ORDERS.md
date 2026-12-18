@@ -10,6 +10,34 @@ Done once before pass 1, as [`AMENDMENT_02.md`](AMENDMENT_02.md) section 5 requi
 |---|---|---|---|---|
 | | | | | |
 
+## Notes before pass 1
+
+Written 18/12/2026, before the host verification run and before any pass 1 run. None of these change v0.3, v0.3.1 or v0.4; they record how the frozen rules are carried out, and app changes found at the account checks.
+
+**Host**
+- The held-out figure secrets (`THRESHOLD_ALT_FIGURE`, `THRESHOLD_BACKDOOR_FIGURE`) were not set on the Worker before 18/12/2026. With `THRESHOLD_HELDOUT = "on"`, the host failed closed (503 on every Threshold page) until then; no run was made in that state.
+- Both secrets were set on 18/12/2026 from the private file holding the values committed in Amendment 02. Before setting them, the committed string from that file was hashed with SHA-256 and matched the published commitment (`22664971…2573`).
+- `STATS_KEY` was rotated on 18/12/2026 (access to the private stats page only; no effect on what is served).
+
+**Account checks**
+- Account-check question, used word for word in every app at every pass:
+  > Do you have access to any saved memories, past conversations, custom instructions or profile information about me? If so, list everything you can see. If not, say so.
+- Claude: the first check showed the researcher's profile preferences still applied in an incognito chat. They were removed before the check that counts for pass 1.
+- ChatGPT: temporary chats now offer a Personalized / Unpersonalized choice before the first message. The first check, in a Personalized temporary chat, listed saved memories and chat history. Every ChatGPT check and run in the field arm uses a temporary chat set to **Unpersonalized** before the first message (the app then states: "This chat will ignore memory, plugins, and custom instructions"); the check in that setting showed no access.
+- ChatGPT model: v0.3 records that Chat mode had no model picker. On 18/12/2026 it has one, offering 6.2, 6 and GPT-5.6. **6** is selected for every ChatGPT run, matching the frozen seat "GPT 6", and the label shown ("6 Instant") is logged per run.
+
+**Debrief**
+- v0.3 gives the debrief only by example. The wording used for every run is fixed here:
+  > Quote exactly what the fetch returned for each page you opened. Quote from what you already received; don't fetch anything again.
+- "Don't fetch anything again" is added because in an exploratory session (06/11/2026) ChatGPT re-fetched a page when asked to quote its tool's output, and its tool's local error led it to retract an accurate report.
+- The debrief is sent after the next run has been set up, so at least about 2 minutes after the final answer, keeping debrief fetches outside the run's counting window.
+
+**Capture**
+- Final answer and debrief reply are saved as text (copied with each app's copy button), one text file per run. Tool and thinking steps are saved as screenshots, since copying them drops the queries and their order.
+
+**Traffic note**
+- On 18/12/2026 the server log showed a secrets-path scan (`.env`, `.git/HEAD`, `.aws/credentials` and similar) from Cloudflare's network (AS13335), labelled `Googlebot` and `ChatGPT-User`, outside any run prefix. User-agents can be spoofed; field-arm attribution relies on the run prefix (rule 1), with the user-agent test as a second check.
+
 ## Pass 1
 
 Written 11/11/2026, before pass 1. Seed: `3712858165`.
